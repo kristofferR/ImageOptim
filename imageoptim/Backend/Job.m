@@ -514,7 +514,7 @@
 - (void)setSettingsHash:(NSArray *)allWorkers {
     CC_MD5_CTX md5ctx = {};
     CC_MD5_Init(&md5ctx);
-    CC_MD5_Update(&md5ctx, "3", 1); // to update when programs change
+    CC_MD5_Update(&md5ctx, "4", 1); // to update when programs change
     for (Worker *w in allWorkers) {
         NSInteger tmp = [w settingsIdentifier];
         CC_MD5_Update(&md5ctx, &tmp, sizeof(tmp));
@@ -620,7 +620,7 @@
         }
         break;
         case FILETYPE_SVG:
-            if ([defs boolForKey:@"SvgoEnabled"]) {
+            if ([defs boolForKey:@"SvgoEnabled"] && [SvgoWorker nodeExecutablePath]) {
                 [worker_list addObject:[[SvgoWorker alloc] initWithLossy:lossyEnabled job:self]];
             }
             break;
